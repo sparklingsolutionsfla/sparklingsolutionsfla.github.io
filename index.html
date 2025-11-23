@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sparkling Solutions Fla</title>
+<style>
+:root{
+--hot-pink: #ff2da8; /* primary accent */
+--black: #111111;
+--muted: #666666;
+--max-width: 980px;
+--radius: 12px;
+font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+body{background:#fff;color:var(--black);margin:0;padding:32px;display:flex;justify-content:center}
+.site{max-width:var(--max-width);width:100%}
+
+
+header{display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{height:72px;object-fit:contain}
+.brand{line-height:1}
+.brand h1{margin:0;font-size:28px;letter-spacing:0.5px}
+.brand p{margin:0;color:var(--muted)}
+
+
+nav{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:10px 14px;border-radius:10px;text-decoration:none;color:#fff;background:var(--hot-pink);font-weight:600}
+.ghost{background:transparent;color:var(--black);border:1px solid #eee;padding:8px 12px;border-radius:8px}
+
+
+main{margin-top:28px;display:grid;grid-template-columns:1fr 360px;gap:28px}
+.card{background:#fafafa;border-radius:var(--radius);padding:18px}
+
+
+h2{margin-top:0}
+ul.services{list-style:none;padding:0;margin:0}
+ul.services li{padding:12px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+ul.services li:last-child{border-bottom:none}
+.price{font-weight:700;color:var(--hot-pink)}
+
+
+.booking{position:sticky;top:24px}
+label{display:block;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e6e6}
+.small{font-size:13px;color:var(--muted)}
+
+
+footer{margin-top:34px;color:var(--muted);font-size:14px}@media (max-width:880px){
+</nav>
+
+
+<main>
+<section>
+<div class="card">
+<h2 id="services">Services & Prices</h2>
+<p class="small">If you'd like to change any service names or prices, edit the file and replace the values. These are placeholders that are easy to update.</p>
+<ul class="services">
+<li><span>Standard Clean — 4 hrs</span><span class="price">$125</span></li>
+<li><span>Deep Clean</span><span class="price">$175</span></li>
+<li><span>Move-In / Move-Out</span><span class="price">$275</span></li>
+<li><span>Hot Spots Only (floors + up to 2.5 bathrooms)</span><span class="price">$75</span></li>
+<li><span>Inside Oven (add-on)</span><span class="price">$35</span></li>
+<li><span>Fridge Cleanout (includes removing dishes)</span><span class="price">$30</span></li>
+<li><span>Dishes</span><span class="price">$20</span></li>
+<li><span>Laundry: Wash, Dry & Fold (per load)</span><span class="price">$25</span></li>
+</ul>
+
+
+<h3 style="margin-top:18px">Service Area</h3>
+<p>Clay, Duval, Nassau, and St. Johns counties — <span class="small">Edit this list as needed.</span></p>
+
+
+<h3 style="margin-top:18px">About Sparkling Solutions Fla</h3>
+<p>Locally owned and operated. We provide friendly, professional cleaning services with attention to detail and a little sparkle. Owner: Amanda Castle.</p>
+
+
+<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+<!-- Payment links: replace the href values with your real Square Checkout / SwipeSimple links -->
+<a class="btn" id="pay-square" href="#" onclick="return false;">Pay with Square</a>
+<a class="btn" id="pay-swipesimple" href="#" onclick="return false;">Pay with SwipeSimple</a>
+<a class="ghost" href="mailto:sparklingsolutionsfla@gmail.com">Request Custom Quote</a>
+</div>
+
+
+</div>
+
+
+<div class="card" style="margin-top:16px">
+<h3>FAQs</h3>
+<p><strong>Do you take payments before or after?</strong> We accept either — your client can pay online before the appointment or we can invoice after. (Adjust preferences in Square.)</p>
+</div>
+</section>
+  
+
+
+
+// Booking form: this example simply collects the details and shows instructions.
+document.getElementById('booking-form').addEventListener('submit', function(e){
+e.preventDefault();
+const name = document.getElementById('name').value.trim();
+const email = document.getElementById('email').value.trim();
+const phone = document.getElementById('phone').value.trim();
+const service = document.getElementById('service').value;
+const date = document.getElementById('date').value;
+const notes = document.getElementById('notes').value.trim();
+
+
+// In a real deployment we'd send this to an email or a booking system (Square Appointments).
+// For now we show a confirmation and provide a direct link to pay.
+const result = document.getElementById('booking-result');
+result.style.display = 'block';
+result.innerHTML = `<strong>Thanks ${name}!</strong><p>We received your booking request for <em>${service}</em> on <em>${date||'your chosen date'}</em>. We'll contact you at <em>${email}</em> or <em>${phone}</em> to confirm.</p>
+<p style="margin-top:10px"><a class="btn" href="#" id="result-pay">Pay Now</a> <span class="small">or we can invoice after the service.</span></p>`;
+
+
+// Wire up pay button in the confirmation box
+document.getElementById('result-pay').addEventListener('click', function(ev){
+ev.preventDefault();
+window.open(SQUARE_CHECKOUT_URL, '_blank');
+});
+
+
+// Clear the form (optional)
+document.getElementById('booking-form').reset();
+});
+
+
+// Quick "Pay Now" button next to the form
+document.getElementById('pay-now').addEventListener('click', ()=>{
+window.open(SQUARE_CHECKOUT_URL, '_blank');
+});
+</script>
+
+
+<!--
+====== Quick setup notes (keep this comment in the file) ======
+1) Replace logo.png with your uploaded logo file (same folder as index.html).
+2) Replace SQUARE_CHECKOUT_URL and SWIPESIMPLE_URL in the script with real links from your Square / SwipeSimple accounts.
+- Square: you can create a "Payment Link" or an "Invoice" in Square Dashboard -> Online -> Payment Links.
+- SwipeSimple: if they provide a hosted payment page, paste that URL here. If not, use Square links.
+3) To publish for free on GitHub Pages:
+- Create a free GitHub account at https://github.com
+- Create a new repository named: sparklingsolutionsfla.github.io
+- Upload this index.html and your logo.png to the repo (via Upload files)
+- Go to Settings -> Pages and set the source to the main branch. Your site will be live at https://sparklingsolutionsfla.github.io
+4) If you want Square Appointments (booking + payments integrated) sign up for Square Appointments and follow Square documentation; you can replace the booking form with Square's booking widget.
+5) Want me to walk you through every GitHub step? I will — say "Yes, walk me through GitHub" and I'll give step-by-step clickable instructions with exact text to copy.
+-->
+</body>
+</html>
+  
+
+
+/* responsiveness */
